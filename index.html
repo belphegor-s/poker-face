@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; media-src 'self' blob: mediastream:; worker-src 'self' blob:;">
+  <title>Poker Face</title>
+  <link rel="stylesheet" href="dist/renderer.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app" data-screen="consent">
+
+    <section class="consent" aria-labelledby="consent-title">
+      <h1 id="consent-title">Poker Face</h1>
+      <p class="lede">One card each. You bet or check. The dealer can’t see your card, so it watches you instead.</p>
+      <div class="columns">
+        <div>
+          <h2>How to play</h2>
+          <ul class="rules">
+            <li>You and the dealer each get one card, 2 up to ace. The higher card wins.</li>
+            <li><strong>Check</strong> and the cards are shown. The winner takes 1 chip.</li>
+            <li><strong>Bet</strong> and you risk 2 more. The dealer either calls, and the higher card takes 3, or folds and gives you 1 without seeing your card.</li>
+            <li>Betting with a weak card is a <strong>bluff</strong>. The dealer can’t see your card, so it reads your face, pulse and breathing to decide whether to believe you.</li>
+          </ul>
+        </div>
+        <div>
+          <h2>What happens to your camera</h2>
+          <ul>
+            <li>The SmartSpectra SDK reads your pulse, breathing, blinking and expression on this computer. No video or images leave it.</li>
+            <li>Readings stay in memory for this session. Nothing is written to disk, and quitting erases what the dealer learned about you.</li>
+            <li>SDK telemetry is switched off. The SDK still goes online to check its API key.</li>
+            <li>This is a game. The dealer’s reads are guesses, often wrong, and say nothing about your health or honesty outside this table.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="actions">
+        <button id="sit">Turn on camera and sit down</button>
+        <button id="leave" class="quiet">Quit</button>
+      </div>
+      <p class="error" id="consent-error" role="alert" hidden></p>
+    </section>
+
+    <section class="table" aria-label="Card table">
+      <header class="dealer-row">
+        <p class="hand-count" id="hand-count"></p>
+        <div class="card" id="dealer-card" aria-label="Dealer’s card">
+          <div class="face"><span class="rank corner"></span><span class="rank"></span><span class="suit"></span></div>
+          <div class="back"></div>
+        </div>
+        <div class="voice">
+          <p class="line" id="line" aria-live="polite"></p>
+          <div class="timer-track"><div class="timer" id="timer"></div></div>
+        </div>
+        <p class="stack"><span>Dealer</span><strong id="dealer-chips">20</strong></p>
+      </header>
+
+      <div class="strip-wrap">
+        <canvas id="strip" aria-label="Live trace of your pulse, breathing, expression and blinks"></canvas>
+        <aside class="read" id="read" aria-live="polite" hidden></aside>
+      </div>
+
+      <footer class="player-row">
+        <figure class="camera">
+          <video id="cam" autoplay muted playsinline></video>
+          <figcaption id="face-hint"></figcaption>
+        </figure>
+        <div class="card" id="player-card" aria-label="Your card">
+          <div class="face"><span class="rank corner"></span><span class="rank"></span><span class="suit"></span></div>
+          <div class="back"></div>
+        </div>
+        <div class="controls">
+          <p class="stack"><span>You</span><strong id="player-chips">20</strong></p>
+          <p class="hint" id="hint" aria-live="polite"></p>
+          <div class="buttons" id="actions">
+            <button id="check" disabled>Check <kbd>C</kbd></button>
+            <button id="bet" disabled>Bet 2 <kbd>B</kbd></button>
+          </div>
+          <button id="next" class="quiet" hidden>Next hand <kbd>Space</kbd></button>
+        </div>
+      </footer>
+    </section>
+
+    <section class="summary" id="summary" aria-live="polite"></section>
+
+  </main>
+  <script src="dist/renderer.js"></script>
+</body>
+</html>

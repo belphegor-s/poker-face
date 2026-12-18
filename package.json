@@ -1,0 +1,24 @@
+{
+  "name": "poker-face",
+  "version": "0.1.0",
+  "description": "One-card poker against a dealer that reads your pulse, breathing, blinking and expression through the webcam.",
+  "main": "main.js",
+  "scripts": {
+    "test": "node --test",
+    "build": "esbuild src/renderer.js --bundle --outfile=dist/renderer.js --platform=browser --format=iife --loader:.woff2=file --loader:.woff=file",
+    "start": "npm run build && electron .",
+    "sim": "npm run build && electron . --sim"
+  },
+  "license": "MIT",
+  "private": true,
+  "dependencies": {
+    "@fontsource/bodoni-moda": "^5.3.1",
+    "@fontsource/caveat": "^5.3.1",
+    "@fontsource/ibm-plex-sans-condensed": "^5.3.1",
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "electron": "^45.8.1",
+    "esbuild": "^0.28.2"
+  }
+}
