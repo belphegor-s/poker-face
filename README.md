@@ -7,6 +7,10 @@ webcam with the [Presage SmartSpectra SDK](https://presagetech.com), compares th
 your own calm baseline, and decides whether to call your bet. After every call it shows
 its read, signal by signal. After ten hands it tells you what gave you away.
 
+![The dealer reads a bluff](docs/read.png)
+
+[Watch the demo](https://www.youtube.com/watch?v=nMiDQETQD2o)
+
 ## How it plays
 
 1. **Calibration.** For 25 seconds the dealer learns what calm looks like on you.
